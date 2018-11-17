@@ -6,6 +6,7 @@ What is needed to automate testing of NodeRed nodes and flows?
 * Runtime control of NodeRed - [NodeRed Test Helper](https://github.com/node-red/node-red-node-test-helper)
 * If needed, something to mock external services [Nock](https://github.com/nock/nock)
 * At last, a CI setup with github to automate test runs. Ie [TravisCI](https://travis-ci.com/account/repositories)
+* Mocha runtime available locally and in CI environment
 
 I'll also provide the simple setup of my [[Dev environment]], which goes hand in hand with this. A summary of the tooling setup for test at the end of this page. An added benefit of using a CI hooked in with your Github is the ability to use other code quality tools from Github marketplace, maybe especially [Greenkeeper](https://greenkeeper.io/). That will help you managing your dependencies going forward.
 
@@ -21,6 +22,24 @@ In your package.json, add a section like this, replace scripts/commands to your 
     }
 
 This will firstly run eslint in the same folder and then the subfolder where i keep the verisure nodes. And only target javascript files. If pre-test succeeds, test scripts matching the file placement and criteria given will be executed. (Of course you have linting in your IDE set up as well, so shouldn't be any surprises here. Personally I use sublime with SublimeLinter plugin, eslint and check in my .eslint rules to the repo.
+
+### Development dependencies in package.json
+These are quite important to get things rolling, especially with an automated CI setup. 
+
+    "devDependencies": {
+    "eslint": "^5.8.0",
+    "eslint-config-standard": "^12.0.0",
+    "eslint-plugin-mocha": "^5.2.0",
+    "eslint-plugin-node": "^7.0.1",
+    "eslint-plugin-standard": "^4.0.0",
+    "mocha": "^5.2.0",
+    "nock": "^10.0.2",
+    "node-red": "^0.18.7",
+    "node-red-node-test-helper": "^0.1.8",
+    "package.json": "^2.0.1",
+    "should": "^13.2.3"
+    },
+Mocha is for running the tests and not required() in the code, so easy to forget. Needs to go in there and packaged be installed locally. It´s only referenced and used in the scripts section earlier.
 
 ## Node-red test helper
 The very first thing you need to really test, is a controllable nodered instance, where you can load your nodes and flows.
@@ -172,7 +191,7 @@ So, this all needs to be pieced together to provide neat test structure and outp
      });
     });
 
-Test scenario is defined by using `describe` and all sub tests by using `it`. Note the `beforeEach` and `afterEach`, with corresponding `after´ and `before` functions. You need to start the server before all `it` and stop when all are done. You start unload after each, but the actual load is done within each `it` by using helper.load().
+Test scenario is defined by using `describe` and all sub tests by using `it`, as I´m using Mocha to run them. Note the `beforeEach` and `afterEach`, with corresponding `after´ and `before` functions. You need to start the server before all `it` and stop when all are done. You start unload after each, but the actual load is done within each `it` by using helper.load().
 
 ## Links to more of my samples
 * [https://github.com/ksvan/node-red-contrib-verisure/blob/testci/tests/test_conf_spec.js](https://github.com/ksvan/node-red-contrib-verisure/blob/testci/tests/test_conf_spec.js)
