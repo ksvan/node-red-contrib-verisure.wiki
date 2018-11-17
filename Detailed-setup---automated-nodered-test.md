@@ -7,6 +7,8 @@ What is needed to automate testing of NodeRed nodes and flows?
 * If needed, something to mock external services [Nock](https://github.com/nock/nock)
 * At last, a CI setup with github to automate test runs. Ie [TravisCI](https://travis-ci.com/account/repositories)
 
+I'll also provide the simple setup of my [[Dev environment]], which goes hand in hand with this. A summary of the tooling setup for test at the end of this page.
+
 # Setup/use of the different components
 
 ## Tests with NPM
@@ -32,6 +34,13 @@ Using the test-helper in itself is quite easy. You start by including the module
     var sureNode = require('../verisurenode/node-red-contrib-verisure-conf.js');
 helper is now the object we are going to use for running our nodes. Next you need to do is define the flow you want to load, just like in your flows file. You rarely need all properties set, so it can be done easily enough by hand. Or mark your nodes in the editor and chose Export->clipboard from the menu. 
 
+     var flow = [{ id: 'n1', type: 'VerisureConfig', displayName: 'Verisure Site' }];
+The most basic possible, for a simple unit test just verifying my config node actually loads. To then use this and load it, do as follows.
+    helper.load(sureNode, flow, function () {
+      var n1 = helper.getNode('n1');
+      n1.should.have.property('displayName', 'Verisure Site');
+      done(); // coming back to this later
+    });
 
 ## Assertion library for the tests
 Lots to pick from here, I ended up with Should. Quite simple for most uses, but read up on the actual "tests", so you are sure what you expected is whats being done.
@@ -43,4 +52,4 @@ Here I'm just making sure the node has this property set to the expected value a
 There is lots of example lines on this in their readme at github, linked here on the top.
 
 
-
+# Summary of setup
