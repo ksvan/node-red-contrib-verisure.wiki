@@ -89,7 +89,16 @@ Several of my nodes are calling other external services, like Verisures APIs in 
 
 For this purpose, I'm using Nock. Nock is simply a HTTP intercepter on Nodejs, where you can define rules on what to just let through, block or mock. By creating rules based on http method and targets (url and paths), you can decide the answers a test client will percieve to come back from the external services. In my case, I just keep reply files in the test folder. Some guies out there alreayd on using nock, so just a simple example here.
 
+    nock(netScope)
+      .get('/xbn/2/cookie')
+      .replyWithFile(200, `${__dirname}/token_reply.xml`);
 
+This rule will match my nodes call to Verisure to get an auth token and instead reply with a fake token in the file mentioned. You could also just define text directly or variables to reply with, by using the reply() method. You could also switch out .get for .post if needed. There is a lot of more advanced options with nock, if you need to for instance inspect the requests being sent as part of your test as well. Only other option I would mention here is .log(), that could be of help when making your rules and making sure the match, or do your troubleshooting. 
+
+    nock(netScope)
+      .get('/xbn/2/cookie')
+      .replyWithFile(200, `${__dirname}/token_reply.xml`)
+      .log(console.log);
 
 # Full code sample, simple test
 
