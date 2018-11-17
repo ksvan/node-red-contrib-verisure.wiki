@@ -166,5 +166,19 @@ So, this all needs to be pieced together to provide neat test structure and outp
 Test scenario is defined by using `describe` and all sub tests by using `it`. Note the `beforeEach` and `afterEach`, with corresponding `after´ and `before` functions. You need to start the server before all `it` and stop when all are done. You start unload after each, but the actual load is done within each `it` by using helper.load().
 
 ## Links to more of my samples
+* [https://github.com/ksvan/node-red-contrib-verisure/blob/testci/tests/test_conf_spec.js](https://github.com/ksvan/node-red-contrib-verisure/blob/testci/tests/test_conf_spec.js)
+* [https://github.com/ksvan/node-red-contrib-verisure/blob/testci/tests/test_alarm_spec.js](https://github.com/ksvan/node-red-contrib-verisure/blob/testci/tests/test_alarm_spec.js)
+
+(check master branch in case I forget to update links after merge and delete)
 
 # Summary of setup
+* I develop locally, having my node linked into local node-red setup (npm link)
+* All changes verified manually with "unit test" flows set up in local dev instance of nodered
+* Using github as repo - quite high freq on commits to use CI
+* Github is linked with Greenkeeper bot and Travis-CI
+* Travis consumes the very simple .travis.yml and will default to run scripts from package.json to start test
+* Package.json is configured to do linting "test" before real testing
+* Package.json is configured to run all scripts in tests folder using mocha
+* All tests are defined in code in the tests folder and part of the repo
+* Github repo is set up to show badge on the results of greenkeeper and Travis "builds"
+
