@@ -75,6 +75,24 @@ There two important things to note here.
 * The use of the helper node, that comes with the test-helper module. You do not need any more require() statements to just use it
 * The Wires property of the VerisureAlarmNode. (might have to scroll right on the code above). This is what links it the helper node and will have msg.payload being sent there.
 
+Now you can start testing by giving a node input, sending it to the helper and evaluate if it went as expected. To do this, you should hook into the event on the helper node, like this.
+
+    helper.load([sureNode, confNode], flow, credentials, function () {
+      var nh = helper.getNode('nh');
+      var n1 = helper.getNode('n1');
+      nh.on('input', function (msg) {
+          msg.payload.should.have.properties({
+            'currentStatus': 'DISARMED',
+            'changed': false,
+            'date': '2018-11-08T06:54:28.000Z',
+            'name': 'Kristian' });
+          done();
+          });
+        n1.receive({ payload: 'test' });
+      });
+If n1, the alarmNode, manages to get a result it will be sent to the helper. When helper receives, the event nh.on() registered above will trigger and we can evaluate the output from alarmNode. The test here compares the object received with the properties defined above in the code. The config node is just here now because the alarmNode does not work without it.
+
+
 ## Assertion library for the tests
 Lots to pick from here, I ended up with Should. Quite simple for most uses, but read up on the actual "tests", so you are sure what you expected is whats being done.
 
