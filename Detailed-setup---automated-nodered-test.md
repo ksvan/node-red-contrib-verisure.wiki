@@ -12,6 +12,7 @@ What is needed to automate testing of NodeRed nodes and flows?
 ## Tests with NPM
 NPM supports test scripts being defined in package.json, and for simple CI setup, this is probably the most effective way. These tests can then easily be executed on your local repo as well, just by running npm test, which seems to often be CI solutions default command for Nodejs tests too. So it simplifies everything
 In your package.json, add a section like this, replace scripts/commands to your need
+
 `"scripts": {
     "pretest": "eslint *.js && eslint verisurenode/*.js",
     "test": "mocha tests/*_spec.js"
