@@ -26,6 +26,13 @@ This will firstly run eslint in the same folder and then the subfolder where i k
 The very first thing you need to really test, is a controllable nodered instance, where you can load your nodes and flows.
 Node-red-node-test-helper is being used for the core nodes and you will find lots of examples on advanced and more simple tests [here in the test repo](https://github.com/node-red/node-red/tree/master/test/nodes/core). Inject and Switch node is a bit more advanced, with some abstractions to separate out test methods etc. While for instance Catch node and Comment is simple examples to start with.
 
+Using the test-helper in itself is quite easy. You start by including the module and the node(s) you want to test
+
+    var helper = require('node-red-node-test-helper');
+    var sureNode = require('../verisurenode/node-red-contrib-verisure-conf.js');
+helper is now the object we are going to use for running our nodes. Next you need to do is define the flow you want to load, just like in your flows file. You rarely need all properties set, so it can be done easily enough by hand. Or mark your nodes in the editor and chose Export->clipboard from the menu. 
+
+
 ## Assertion library for the tests
 Lots to pick from here, I ended up with Should. Quite simple for most uses, but read up on the actual "tests", so you are sure what you expected is whats being done.
 
