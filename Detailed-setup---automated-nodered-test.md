@@ -6,7 +6,7 @@ What is needed to automate testing of NodeRed nodes and flows?
 * Runtime control of NodeRed - [NodeRed Test Helper](https://github.com/node-red/node-red-node-test-helper)
 * If needed, something to mock external services [Nock](https://github.com/nock/nock)
 * At last, a CI setup with github to automate test runs. Ie [TravisCI](https://travis-ci.com/account/repositories)
-* Mocha runtime available locally and in CI environment
+* Mocha runtime available locally and in CI environment [Mocha](https://mochajs.org/)
 
 I'll also provide the simple setup of my [[Dev environment]], which goes hand in hand with this. A summary of the tooling setup for test at the end of this page. An added benefit of using a CI hooked in with your Github is the ability to use other code quality tools from Github marketplace, maybe especially [Greenkeeper](https://greenkeeper.io/). That will help you managing your dependencies going forward.
 
@@ -191,7 +191,7 @@ So, this all needs to be pieced together to provide neat test structure and outp
      });
     });
 
-Test scenario is defined by using `describe` and all sub tests by using `it`, as I´m using Mocha to run them. Note the `beforeEach` and `afterEach`, with corresponding `after´ and `before` functions. You need to start the server before all `it` and stop when all are done. You start unload after each, but the actual load is done within each `it` by using helper.load().
+Test scenario is defined by using `describe` and all sub tests by using `it`, as I´m using Mocha to run them. Read more [here](https://mochajs.org/) and [tutorial here](https://semaphoreci.com/community/tutorials/getting-started-with-node-js-and-mocha). Note the `beforeEach` and `afterEach`, with corresponding `after´ and `before` functions. You need to start the server before all `it` and stop when all are done. You start unload after each, but the actual load is done within each `it` by using helper.load().
 
 ## Links to more of my samples
 * [https://github.com/ksvan/node-red-contrib-verisure/blob/testci/tests/test_conf_spec.js](https://github.com/ksvan/node-red-contrib-verisure/blob/testci/tests/test_conf_spec.js)
