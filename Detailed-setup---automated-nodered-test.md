@@ -69,7 +69,11 @@ We already got all we need to do this, just expand the flow variable with more c
     { 'id': 'nc', 'type': 'VerisureConfig', 'z': 'f1', 'displayName': 'Verisure Site', 'siteName': 'Home' },
     { id: 'nh', type: 'helper', 'z': 'f1' },
     { id: 'f1', type: 'tab', label: 'Test flow' }
-  ];
+    ];
+
+There two important things to note here.
+* The use of the helper node, that comes with the test-helper module. You do not need any more require() statements to just use it
+* The Wires property of the VerisureAlarmNode. (might have to scroll right on the code above). This is what links it the helper node and will have msg.payload being sent there.
 
 ## Assertion library for the tests
 Lots to pick from here, I ended up with Should. Quite simple for most uses, but read up on the actual "tests", so you are sure what you expected is whats being done.
