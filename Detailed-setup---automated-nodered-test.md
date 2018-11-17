@@ -46,6 +46,7 @@ The most basic possible, for a simple unit test just verifying my config node ac
 With the code above, the helper will load the node given (from the require statement) and the flow we defined just above. This flow just defines one node however. As it can be tricky to debug your tests if something fails within nodered, I would consider it smart to have these small unit like tests first, before you add the complexity of actual flows into the mix.
 The function helper.getNode() is your key here to interact with the runtime nodes, initiate actions and define assertions (tests).
 
+### Config Nodes and credentials
 But this is a config node, often used to store credentials. So how do we add those into the mix, as they are kept separate and cannot be loaded in standard import/export of flows. With some help at [Nodered Forum](https://discourse.nodered.org), I got this working fine:
 
     const verEmail = 'test@fest.no';
@@ -60,7 +61,15 @@ But this is a config node, often used to store credentials. So how do we add tho
       done(); // coming back to this one later
     });
 
+### Making and testing flows
+We already got all we need to do this, just expand the flow variable with more content to get going. Note that not all cases needs the z property and tab defined to work, usually more important for catch and status nodes. 
 
+    var flow = [
+    { 'id': 'n1', 'type': 'VerisureAlarmNode', 'z': 'f1', 'name': 'Verisure Alarm', 'user': 'nc', 'wires': [['nh']] },
+    { 'id': 'nc', 'type': 'VerisureConfig', 'z': 'f1', 'displayName': 'Verisure Site', 'siteName': 'Home' },
+    { id: 'nh', type: 'helper', 'z': 'f1' },
+    { id: 'f1', type: 'tab', label: 'Test flow' }
+  ];
 
 ## Assertion library for the tests
 Lots to pick from here, I ended up with Should. Quite simple for most uses, but read up on the actual "tests", so you are sure what you expected is whats being done.
