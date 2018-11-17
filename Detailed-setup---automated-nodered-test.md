@@ -28,5 +28,8 @@ Lots to pick from here, I ended up with Should. Quite simple for most uses, but 
 ` n1.should.have.property('displayName', 'Verisure Site');
 `
 
-Here I'm just making sure the node has this property set to the expected value after loading it.
+Here I'm just making sure the node has this property set to the expected value after loading it. For NodeRed purposes, this takes a long way in just making sure your nodes are actually loaded and in an expected state. But the real test power comes when using this to evaluate states after a flow and making sure the msg.payload is as expected. Thats when you get to test your logic.
+There is lots of example lines on this in their readme at github, linked here on the top.
+
+
 
