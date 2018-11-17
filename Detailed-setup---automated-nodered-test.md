@@ -19,4 +19,6 @@ In your package.json, add a section like this, replace scripts/commands to your 
     "test": "mocha tests/*_spec.js"
   }
 `
-This will firstly run eslint in the same folder and then the subfolder where i keep the verisure nodes. And only target javascript files
+
+This will firstly run eslint in the same folder and then the subfolder where i keep the verisure nodes. And only target javascript files. If pre-test succeeds, test scripts matching the file placement and criteria given will be executed. (Of course you have linting in your IDE set up as well, so shouldn't be any surprises here. Personally I use sublime with SublimeLinter plugin, eslint and check in my .eslint rules to the repo.
+
