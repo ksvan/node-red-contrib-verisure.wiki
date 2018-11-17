@@ -55,6 +55,8 @@ But this is a config node, often used to store credentials. So how do we add tho
     helper.load(sureNode, flow, credentials, function () {
       var n1 = helper.getNode('n1');
       n1.should.have.property('displayName', 'Verisure Site');
+      n1.credentials.should.have.property('username', verEmail);
+      n1.credentials.should.have.property('password', verPassword);
       done(); // coming back to this one later
     });
 
