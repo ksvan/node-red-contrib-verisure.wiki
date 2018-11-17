@@ -36,11 +36,16 @@ helper is now the object we are going to use for running our nodes. Next you nee
 
      var flow = [{ id: 'n1', type: 'VerisureConfig', displayName: 'Verisure Site' }];
 The most basic possible, for a simple unit test just verifying my config node actually loads. To then use this and load it, do as follows.
+
     helper.load(sureNode, flow, function () {
       var n1 = helper.getNode('n1');
       n1.should.have.property('displayName', 'Verisure Site');
-      done(); // coming back to this later
+      done(); // coming back to this one later
     });
+
+With the code above, the helper will load the node given (from the require statement) and the flow we defined just above. This flow just defines one node however. As it can i tricky to debug your tests if something fails within nodered, i would consider it smart to have these small unit like tests first, before you add the complexity of actual flows into the mix.
+
+
 
 ## Assertion library for the tests
 Lots to pick from here, I ended up with Should. Quite simple for most uses, but read up on the actual "tests", so you are sure what you expected is whats being done.
