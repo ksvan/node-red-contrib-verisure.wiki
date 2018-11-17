@@ -119,6 +119,15 @@ This rule will match my nodes call to Verisure to get an auth token and instead 
 
 In addition, I'm using the setting `nock.disableNetConnect();` in order to be in total control and not letting the node get anything from the outside without me knowing. Might not be what you want if you're using other packages/modules to communicate for you and you do not know or care to know their inner workings.
 
+# Travis setup
+Using this in the simplest manner possible. Add Travis from Github marketplace, give access and configure for the repos and branches you want. It´s free for open source open repos.
+Add a .travis.yml file to your repo for config purposes.
+
+    language: node_js
+      node_js:
+      - "8"
+Commit some code and go to your travis-ci.com account and verify its being picked up. It's quite essential that your depedencies in package.json is up to date and complete for CI environment to come up correctly.
+ 
 # Full code sample, simple test
 So, this all needs to be pieced together to provide neat test structure and output working with a CI. Here is a more complete, although simpler example. 
 
