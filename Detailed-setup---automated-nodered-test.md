@@ -15,12 +15,10 @@ I'll also provide the simple setup of my [[Dev environment]], which goes hand in
 NPM supports test scripts being defined in package.json, and for simple CI setup, this is probably the most effective way. These tests can then easily be executed on your local repo as well, just by running npm test, which seems to often be CI solutions default command for Nodejs tests too. So it simplifies everything
 In your package.json, add a section like this, replace scripts/commands to your need
 
-`
-"scripts": {
-    "pretest": "eslint *.js && eslint verisurenode/*.js",
-    "test": "mocha tests/*_spec.js"
-  }
-`
+    "scripts": {
+       "pretest": "eslint *.js && eslint verisurenode/*.js",
+       "test": "mocha tests/*_spec.js"
+    }
 
 This will firstly run eslint in the same folder and then the subfolder where i keep the verisure nodes. And only target javascript files. If pre-test succeeds, test scripts matching the file placement and criteria given will be executed. (Of course you have linting in your IDE set up as well, so shouldn't be any surprises here. Personally I use sublime with SublimeLinter plugin, eslint and check in my .eslint rules to the repo.
 
