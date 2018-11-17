@@ -88,7 +88,7 @@ Now you can start testing by giving a node input, sending it to the helper and e
           });
         n1.receive({ payload: 'test' });
       });
-If n1, the alarmNode, manages to get a result it will be sent to the helper. When helper receives, the event nh.on() registered above will trigger and we can evaluate the output from alarmNode. The test here compares the object received with the properties defined above in the code. The config node is just here now because the alarmNode does not work without it.
+If n1, the alarmNode, manages to get a result it will be sent to the helper. When helper receives, the event nh.on() registered above will trigger and we can evaluate the output from alarmNode. The test here compares the object received with the properties defined above in the code. The config node is just here now because the alarmNode does not work without it. Note how to nodes are required here and how both are referenced as an array in the helper.load() parameter 1.
 
 
 ## Assertion library for the tests
@@ -116,6 +116,7 @@ This rule will match my nodes call to Verisure to get an auth token and instead 
       .get('/xbn/2/cookie')
       .replyWithFile(200, `${__dirname}/token_reply.xml`)
       .log(console.log);
+
 In addition, I'm using the setting `nock.disableNetConnect();` in order to be in total control and not letting the node get anything from the outside without me knowing. Might not be what you want if you're using other packages/modules to communicate for you and you do not know or care to know their inner workings.
 
 # Full code sample, simple test
@@ -129,7 +130,7 @@ So, this all needs to be pieced together to provide neat test structure and outp
     helper.init(require.resolve('node-red'));
 
     describe('Verisure Config Node', function () {
-     beforeEach(function (done) {
+     before(function (done) {
       helper.startServer(done);
      });
 
@@ -162,7 +163,7 @@ So, this all needs to be pieced together to provide neat test structure and outp
      });
     });
 
-Test scenario is defined by using `describe` and all sub tests by using `it´. Note the `beforeEach` and `afterEach´, with corresponding `after´ and `before` functions. 
+Test scenario is defined by using `describe` and all sub tests by using `it`. Note the `beforeEach` and `afterEach`, with corresponding `after´ and `before` functions. You need to start the server before all `it` and stop when all are done. You start unload after each, but the actual load is done within each `it` by using helper.load().
 
 ## Links to more of my samples
 
