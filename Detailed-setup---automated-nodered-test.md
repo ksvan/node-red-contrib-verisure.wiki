@@ -7,7 +7,7 @@ What is needed to automate testing of NodeRed nodes and flows?
 * If needed, something to mock external services [Nock](https://github.com/nock/nock)
 * At last, a CI setup with github to automate test runs. Ie [TravisCI](https://travis-ci.com/account/repositories)
 
-I'll also provide the simple setup of my [[Dev environment]], which goes hand in hand with this. A summary of the tooling setup for test at the end of this page.
+I'll also provide the simple setup of my [[Dev environment]], which goes hand in hand with this. A summary of the tooling setup for test at the end of this page. An added benefit of using a CI hooked in with your Github is the ability to use other code quality tools from Github marketplace, maybe especially [Greenkeeper](https://greenkeeper.io/). That will help you managing your dependencies going forward.
 
 # Setup/use of the different components
 
@@ -24,7 +24,7 @@ In your package.json, add a section like this, replace scripts/commands to your 
 
 This will firstly run eslint in the same folder and then the subfolder where i keep the verisure nodes. And only target javascript files. If pre-test succeeds, test scripts matching the file placement and criteria given will be executed. (Of course you have linting in your IDE set up as well, so shouldn't be any surprises here. Personally I use sublime with SublimeLinter plugin, eslint and check in my .eslint rules to the repo.
 
-## Node-red test help
+## Node-red test helper
 The very first thing you need to really test, is a controllable nodered instance, where you can load your nodes and flows.
 Node-red-node-test-helper is being used for the core nodes and you will find lots of examples on advanced and more simple tests [here in the test repo](https://github.com/node-red/node-red/tree/master/test/nodes/core). Inject and Switch node is a bit more advanced, with some abstractions to separate out test methods etc. While for instance Catch node and Comment is simple examples to start with.
 
@@ -83,6 +83,13 @@ Lots to pick from here, I ended up with Should. Quite simple for most uses, but 
 
 Here I'm just making sure the node has this property set to the expected value after loading it. For NodeRed purposes, this takes a long way in just making sure your nodes are actually loaded and in an expected state. But the real test power comes when using this to evaluate states after a flow and making sure the msg.payload is as expected. Thats when you get to test your logic.
 There is lots of example lines on this in their readme at github, linked here on the top.
+
+## Mocking services - Nock
+Several of my nodes are calling other external services, like Verisures APIs in this case. For one I need to be in control of the replies my node gets in order to actually test, and secondly I need to limit the number of calls to the external service. (they will throttle or block me pretty fast)
+
+For this purpose, I'm using Nock. Nock is simply a HTTP intercepter on Nodejs, where you can define rules on what to just let through, block or mock. By creating rules based on http method and targets (url and paths), you can decide the answers a test client will percieve to come back from the external services. In my case, I just keep reply files in the test folder. Some guies out there alreayd on using nock, so just a simple example here.
+
+
 
 # Full code sample, simple test
 
