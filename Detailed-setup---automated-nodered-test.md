@@ -43,7 +43,20 @@ The most basic possible, for a simple unit test just verifying my config node ac
       done(); // coming back to this one later
     });
 
-With the code above, the helper will load the node given (from the require statement) and the flow we defined just above. This flow just defines one node however. As it can i tricky to debug your tests if something fails within nodered, i would consider it smart to have these small unit like tests first, before you add the complexity of actual flows into the mix.
+With the code above, the helper will load the node given (from the require statement) and the flow we defined just above. This flow just defines one node however. As it can be tricky to debug your tests if something fails within nodered, I would consider it smart to have these small unit like tests first, before you add the complexity of actual flows into the mix.
+The function helper.getNode() is your key here to interact with the runtime nodes, initiate actions and define assertions (tests).
+
+But this is a config node, often used to store credentials. So how do we add those into the mix, as they are kept separate and cannot be loaded in standard import/export of flows. With some help at [Nodered Forum](https://discourse.nodered.org), I got this working fine:
+
+    const verEmail = 'test@fest.no';
+    const verPassword = '12345';
+    var credentials = { n1: { 'username': verEmail, 'password': verPassword } };
+    
+    helper.load(sureNode, flow, credentials, function () {
+      var n1 = helper.getNode('n1');
+      n1.should.have.property('displayName', 'Verisure Site');
+      done(); // coming back to this one later
+    });
 
 
 
@@ -56,5 +69,8 @@ Lots to pick from here, I ended up with Should. Quite simple for most uses, but 
 Here I'm just making sure the node has this property set to the expected value after loading it. For NodeRed purposes, this takes a long way in just making sure your nodes are actually loaded and in an expected state. But the real test power comes when using this to evaluate states after a flow and making sure the msg.payload is as expected. Thats when you get to test your logic.
 There is lots of example lines on this in their readme at github, linked here on the top.
 
+# Full code sample, simple test
+
+## Links to more of my samples
 
 # Summary of setup
