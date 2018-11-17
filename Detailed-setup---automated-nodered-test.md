@@ -210,3 +210,4 @@ Test scenario is defined by using `describe` and all sub tests by using `it`, as
 * All tests are defined in code in the tests folder and part of the repo
 * Github repo is set up to show badge on the results of greenkeeper and Travis "builds"
 
+A smal tip at the end, if using Sublime Text / Eslint and having issues with test structure for Mocha not being recognized, add this line at the top of the file: `/* eslint-env mocha */` - might need the mocha plugin as well
